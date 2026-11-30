@@ -98,22 +98,14 @@ class MainActivity : FlutterActivity() {
     private fun granted(permission: String) =
         checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED
 
-    // Replies true once the user allows precise or approximate location.
+    // Replies true once the user allows approximate location.
     private fun requestLocation(result: MethodChannel.Result) {
-        if (granted(Manifest.permission.ACCESS_FINE_LOCATION) ||
-            granted(Manifest.permission.ACCESS_COARSE_LOCATION)
-        ) return result.success(true)
+        if (granted(Manifest.permission.ACCESS_COARSE_LOCATION)) return result.success(true)
         // One dialog at a time: a second call while it shows is a no.
         if (locationAsked != null) return result.success(false)
         locationAsked = result
         runOnUiThread {
-            requestPermissions(
-                arrayOf(
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
-                ),
-                LOCATION_REQUEST,
-            )
+            requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION), LOCATION_REQUEST)
         }
     }
 
@@ -129,14 +121,11 @@ class MainActivity : FlutterActivity() {
     // it while the app is visible.
     @SuppressLint("MissingPermission") // checked by hand just below
     private fun location(result: MethodChannel.Result) {
-        val fine = granted(Manifest.permission.ACCESS_FINE_LOCATION)
-        if (!fine && !granted(Manifest.permission.ACCESS_COARSE_LOCATION)) return result.success(null)
+        if (!granted(Manifest.permission.ACCESS_COARSE_LOCATION)) return result.success(null)
         val lm = getSystemService(LocationManager::class.java)
-        // Fused (Android 12+) picks GPS or network by itself. GPS needs the
-        // precise permission.
+        // Fused (Android 12+) or network. GPS would need the precise permission.
         val provider = listOfNotNull(
             if (Build.VERSION.SDK_INT >= 31) LocationManager.FUSED_PROVIDER else null,
-            if (fine) LocationManager.GPS_PROVIDER else null,
             LocationManager.NETWORK_PROVIDER,
         ).firstOrNull { lm.isProviderEnabled(it) } ?: return result.success(null)
         lm.getCurrentLocation(provider, null, mainExecutor) { l ->

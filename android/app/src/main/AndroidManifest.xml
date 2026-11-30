@@ -3,9 +3,10 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
 
     <!-- Optional, off by default (Settings): where a recording was made.
-         Read only with the app visible, so no background location. -->
+         Read only with the app visible, so no background location.
+         Approximate only: enough to show the area on a map, and no Play
+         declaration for precise location. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 
     <!-- Only to download the voice model once (lib/models.dart) -->
     <uses-permission android:name="android.permission.INTERNET"/>
