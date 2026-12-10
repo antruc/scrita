@@ -2,7 +2,7 @@
 
 **Record audio and get a transcript, with who said what when several people
 speak. No cloud: everything happens on the phone. Internet is used once, to
-download the voice model**
+download the voice model.**
 
 ![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)
 ![Flutter 3.47+](https://img.shields.io/badge/Flutter-3.47%2B-02569B?logo=flutter&logoColor=white)
@@ -94,7 +94,7 @@ Sure, my name is...
 > Some brands (Xiaomi, Huawei, Oppo, Vivo, some Samsung) kill background
 > apps even with a notification. If recording stops with the screen off, set
 > **Settings → Apps → Scrita → Battery → Unrestricted**. See
-> [dontkillmyapp.com](https://dontkillmyapp.com) for your brand
+> [dontkillmyapp.com](https://dontkillmyapp.com) for your brand.
 
 ## Installing
 
@@ -109,12 +109,12 @@ automatically. To add it by hand instead, use `https://github.com/antruc/scrita`
 and set **Filter release titles by regex** to `^Scrita`, so it skips the
 model release. The GitHub
 APK is signed with a different key than the Play Store one: switching
-between them means uninstalling first (back up from **Settings** before)
+between them means uninstalling first (back up from **Settings** before).
 
 ## Building
 
 Building from source takes about 15 minutes the first time, most of it
-Gradle and model downloads
+Gradle and model downloads.
 
 ### Requirements
 
@@ -127,7 +127,7 @@ Gradle and model downloads
 | Disk | ~6 GB free (Flutter, NDK, Gradle cache, ~710 MB of models) |
 
 Linux, macOS and Windows all work. Run `flutter doctor` and make sure
-**Flutter** and **Android toolchain** pass
+**Flutter** and **Android toolchain** pass.
 
 ### Build
 
@@ -178,7 +178,7 @@ The APKs land in `build/app/outputs/flutter-apk/`. Most current phones use
    ```
 
 Or build and launch in one step with `flutter run --release`. Debug builds
-are several times slower
+are several times slower.
 
 ### Troubleshooting
 
@@ -216,7 +216,7 @@ WAV 48 kHz ──► diarization ──► VAD ──► ASR per phrase ──�
 6. A `.json` (to reopen and edit) and the `.txt` are saved
 
 Everything runs in a separate isolate, so the interface never freezes. On the
-test phone, transcribing takes about 0.22× the length of the recording
+test phone, transcribing takes about 0.22× the length of the recording.
 
 ### Models
 
@@ -232,7 +232,7 @@ from the [sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases).
 The small ones go into `assets/models/` and are bundled into the APK.
 Parakeet is too big for it: the app downloads it on first launch from the
 `models-v1` release of this repository (`modelsUrl` in `lib/models.dart`),
-resumes a cut download and checks each file's SHA-256
+resumes a cut download and checks each file's SHA-256.
 
 To publish the model (once, or with a new tag when it changes). The app's own
 releases live in the same repository under their own tags; `--latest=false`
@@ -271,7 +271,7 @@ flutter test         # pure logic tests
 
 Do not edit `modelsVersion` in `lib/models.dart` by hand:
 `tool/fetch_models.dart` rewrites it, and a new value makes phones copy the
-models again
+models again.
 
 In debug and profile builds, each transcription ends with a timing summary
 (also in `flutter logs`). Measure with `flutter run --profile`
@@ -316,16 +316,16 @@ In debug and profile builds, each transcription ends with a timing summary
 
 ## License
 
-Copyright (C) 2026 antruc
+Copyright (C) 2026 antruc.
 
 Scrita is free software: you can redistribute it and/or modify it under the
 terms of the [GNU General Public License](LICENSE) as published by the Free
 Software Foundation, either version 3 or (at your option) any later version
-(`GPL-3.0-or-later`). It comes with no warranty
+(`GPL-3.0-or-later`). It comes with no warranty.
 
 The models are not part of the repository and have their own licenses. If
 you distribute an APK that includes them, or host them for download, you must
-comply with those licenses too
+comply with those licenses too.
 
 ### Model licenses
 
@@ -339,7 +339,7 @@ comply with those licenses too
 Parakeet's CC-BY-4.0 allows commercial use and redistribution with
 attribution and a note of changes. Scrita gives both in [NOTICE](NOTICE),
 also shown in the app under **Settings → About → View licenses**. Anyone
-redistributing an APK with the model must keep that NOTICE
+redistributing an APK with the model must keep that NOTICE.
 
 ### Package licenses
 
@@ -353,7 +353,7 @@ redistributing an APK with the model must keep that NOTICE
 
 All are compatible with GPL-3.0. The app lists every package's license text
 under **Settings → About → View licenses**, including the Silero and
-pyannote MIT texts that `tool/fetch_models.dart` downloads with the models
+pyannote MIT texts that `tool/fetch_models.dart` downloads with the models.
 
 ## Credits
 
