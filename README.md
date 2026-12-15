@@ -316,7 +316,7 @@ In debug and profile builds, each transcription ends with a timing summary
 
 ## License
 
-Copyright (C) 2026 antruc.
+Copyright (C) 2026 Antruc
 
 Scrita is free software: you can redistribute it and/or modify it under the
 terms of the [GNU General Public License](LICENSE) as published by the Free
